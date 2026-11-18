@@ -101,6 +101,11 @@ a:hover { color: var(--primary); }
 .poster-card { width: min(100%, 320px); justify-self: end; align-self: start; }
 .poster-card img { height: auto; max-height: 400px; object-fit: contain; background: #f4f1ec; }
 .visual-split.reverse .poster-card { justify-self: start; }
+.review-poster { width: min(100%, 420px); }
+.review-poster img { max-height: 620px; }
+.review-image-link { display: block; border-radius: calc(var(--radius) - 8px); }
+.review-image-link:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
 .credentials { display: grid; gap: 12px; width: min(100%, 520px); justify-self: end; }
 .credential-card { display: grid; grid-template-columns: 54px 1fr; gap: 15px; padding: 20px; border: 1px solid rgba(163,111,54,.22); border-radius: 18px; background: rgba(255,255,255,.88); box-shadow: 0 12px 26px rgba(22,39,67,.08); }
 .credential-icon { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(163,111,54,.33); border-radius: 16px; color: #9a652c; background: linear-gradient(145deg, #fffaf2, #f4e7d6); }
