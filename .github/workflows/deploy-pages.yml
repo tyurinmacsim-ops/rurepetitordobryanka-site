@@ -1,0 +1,67 @@
+name: Deploy site from tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: Seasonal site tag to publish, for example season-winter-2026
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate seasonal tag
+        env:
+          VERSION_TAG: ${{ inputs.version_tag }}
+        run: |
+          if [[ ! "$VERSION_TAG" =~ ^season-(winter|spring|summer|autumn)-[0-9]{4}$ ]]; then
+            echo "Unsupported version tag: $VERSION_TAG" >&2
+            exit 1
+          fi
+          git ls-remote --exit-code --tags "https://github.com/${GITHUB_REPOSITORY}.git" "refs/tags/${VERSION_TAG}" >/dev/null
+
+      - name: Check out selected version
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version_tag }}
+          path: source
+          persist-credentials: false
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir public
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='migration/' \
+            --exclude='_codex/' \
+            --exclude='README.md' \
+            --exclude='CHANGELOG.md' \
+            source/ public/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+          include-hidden-files: true
+
+      - name: Deploy selected version
+        id: deployment
+        uses: actions/deploy-pages@v5
