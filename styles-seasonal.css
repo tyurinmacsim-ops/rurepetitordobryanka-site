@@ -277,7 +277,9 @@ body[data-season="autumn"]::before {
 }
 @keyframes seasonal-lights { from { opacity: .45; } to { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) {
-  body::before, .site-header::before { animation: none !important; }
+  /* Keep requested winter motion visible, but slow snow and lights for reduced-motion users. */
+  body::before { animation-duration: 36s; }
+  .site-header::before { animation-duration: 4s; }
 }
 
 /* Stronger winter scenery for the December release. */
