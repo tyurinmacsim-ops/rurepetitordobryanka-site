@@ -329,19 +329,30 @@ body[data-season="winter"] .section { position: relative; }
 body[data-season="winter"] .seasonal-decoration {
   position: absolute; z-index: 2; top: 12px; right: max(16px, calc((100vw - var(--max)) / 2 - 48px));
   display: grid; width: 42px; height: 42px; place-items: center; pointer-events: none;
-  opacity: 0; transform: translate3d(0, 22px, 0) scale(.68) rotate(-10deg);
+  opacity: 0; transform: translate3d(46px, 0, 0) scale(.68) rotate(-10deg);
   transition: opacity .75s ease, transform .95s cubic-bezier(.2,.75,.25,1);
 }
 body[data-season="winter"] .seasonal-in-view .seasonal-decoration {
   opacity: .92; transform: translate3d(0,0,0) scale(1) rotate(0);
 }
+body[data-season="winter"] .seasonal-decoration--left { right: auto; left: max(16px, calc((100vw - var(--max)) / 2 - 48px)); transform: translate3d(-46px,0,0) scale(.68) rotate(10deg); }
 body[data-season="winter"] .seasonal-decoration--snowflake {
   color: #92b3bf; font-size: 35px; line-height: 1; text-shadow: 0 2px 9px rgba(91,139,153,.24);
 }
-body[data-season="winter"] .seasonal-decoration--snowballs {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 26%, #fff 0 22%, #d9e9eb 70%, #b7d0d4 100%);
-  box-shadow: 13px 8px 0 -4px #eaf3f3, -10px 12px 0 -2px #d3e4e7, 0 4px 12px rgba(89,130,140,.2);
+body[data-season="winter"] .seasonal-in-view .seasonal-decoration--left { transform: translate3d(0,0,0) scale(1) rotate(0); }
+body[data-season="winter"] .seasonal-decoration--snowman {
+  width: 22px; height: 22px; margin-top: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #fff 0 18%, #edf5f5 68%, #b7cdd0 100%);
+  box-shadow: 0 3px 8px rgba(57,91,95,.2), inset 0 -2px 3px rgba(105,145,150,.22);
+}
+body[data-season="winter"] .seasonal-decoration--snowman::before {
+  position: absolute; top: -12px; left: 5px; width: 13px; height: 13px; content: ""; border-radius: 50%;
+  background: radial-gradient(circle at 34% 25%, #fff 0 20%, #edf5f5 68%, #b7cdd0 100%);
+  box-shadow: 0 2px 4px rgba(57,91,95,.18), 4px 5px 0 -5px #344b4b, 9px 5px 0 -5px #344b4b, 7px 8px 0 -5px #dc9d54;
+}
+body[data-season="winter"] .seasonal-decoration--snowman::after {
+  position: absolute; top: 17px; left: 12px; width: 14px; height: 4px; content: ""; border-radius: 4px;
+  background: #a94749; box-shadow: 4px 4px 0 -1px #a94749;
 }
 body[data-season="winter"] .seasonal-decoration--tree {
   width: 32px; height: 39px; border-radius: 3px;

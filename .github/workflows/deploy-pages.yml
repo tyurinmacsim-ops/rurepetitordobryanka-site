@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: Seasonal site tag to publish, for example season-winter-2026-v8
+        description: Seasonal site tag to publish, for example season-winter-2026-v9
         required: true
         type: string
 
