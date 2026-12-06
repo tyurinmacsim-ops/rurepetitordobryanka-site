@@ -312,3 +312,46 @@ body[data-season="winter"] .cta-box {
   background: radial-gradient(circle at 88% 14%, rgba(222,187,116,.32), transparent 25%),
     linear-gradient(120deg, #173f35, #2b6250);
 }
+
+/* Decorations reveal as their sections enter the viewport. */
+body[data-season="winter"] .section { position: relative; }
+body[data-season="winter"] .seasonal-decoration {
+  position: absolute; z-index: 2; top: 12px; right: max(16px, calc((100vw - var(--max)) / 2 - 48px));
+  display: grid; width: 42px; height: 42px; place-items: center; pointer-events: none;
+  opacity: 0; transform: translate3d(0, 22px, 0) scale(.68) rotate(-10deg);
+  transition: opacity .75s ease, transform .95s cubic-bezier(.2,.75,.25,1);
+}
+body[data-season="winter"] .seasonal-in-view .seasonal-decoration {
+  opacity: .92; transform: translate3d(0,0,0) scale(1) rotate(0);
+}
+body[data-season="winter"] .seasonal-decoration--snowflake {
+  color: #92b3bf; font-size: 35px; line-height: 1; text-shadow: 0 2px 9px rgba(91,139,153,.24);
+}
+body[data-season="winter"] .seasonal-decoration--snowballs {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #fff 0 22%, #d9e9eb 70%, #b7d0d4 100%);
+  box-shadow: 13px 8px 0 -4px #eaf3f3, -10px 12px 0 -2px #d3e4e7, 0 4px 12px rgba(89,130,140,.2);
+}
+body[data-season="winter"] .seasonal-decoration--tree {
+  width: 32px; height: 39px; border-radius: 3px;
+  background: linear-gradient(145deg, #6a987c, #285d4c);
+  clip-path: polygon(50% 0, 63% 24%, 56% 24%, 73% 47%, 64% 47%, 86% 72%, 62% 72%, 62% 88%, 38% 88%, 38% 72%, 14% 72%, 36% 47%, 27% 47%, 44% 24%, 37% 24%);
+  filter: drop-shadow(0 3px 5px rgba(31,82,63,.22));
+}
+body[data-season="winter"] .seasonal-decoration--tree::before {
+  position: absolute; top: 0; content: "✦"; color: #d0ae64; font-size: 11px; clip-path: none;
+}
+body[data-season="winter"] .seasonal-decoration--tree::after {
+  position: absolute; bottom: 1px; width: 5px; height: 8px; content: ""; background: #b38652; clip-path: none;
+}
+body[data-season="winter"] .seasonal-decoration--bauble {
+  width: 25px; height: 25px; margin-top: 7px; border: 1px solid rgba(191,156,82,.8); border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff9e9, #c95d5f 65%, #973e46);
+  box-shadow: 0 4px 10px rgba(128,58,55,.18);
+}
+body[data-season="winter"] .seasonal-decoration--bauble::before {
+  position: absolute; top: -7px; width: 7px; height: 6px; content: ""; border: 1px solid #bd9b59; border-radius: 2px 2px 0 0; background: #dec582;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-season="winter"] .seasonal-decoration { transition-duration: .25s; }
+}
