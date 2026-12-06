@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: Seasonal site tag to publish, for example season-winter-2026
+        description: Seasonal site tag to publish, for example season-winter-2026-v2
         required: true
         type: string
 
@@ -28,7 +28,7 @@ jobs:
         env:
           VERSION_TAG: ${{ inputs.version_tag }}
         run: |
-          if [[ ! "$VERSION_TAG" =~ ^season-(winter|spring|summer|autumn)-[0-9]{4}$ ]]; then
+          if [[ ! "$VERSION_TAG" =~ ^season-(winter|spring|summer|autumn)-[0-9]{4}(-v[0-9]+)?$ ]]; then
             echo "Unsupported version tag: $VERSION_TAG" >&2
             exit 1
           fi

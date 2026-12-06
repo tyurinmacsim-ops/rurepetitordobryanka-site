@@ -241,10 +241,10 @@ body[data-season="autumn"] {
 
 .site-header { border-top: 4px solid var(--primary-soft); }
 .site-header::before {
-  position: absolute; inset: 0 0 auto; height: 4px; content: ""; pointer-events: none;
-  background-image: radial-gradient(circle, var(--primary) 0 2px, transparent 2.8px), radial-gradient(circle, #d7b869 0 2px, transparent 2.8px);
-  background-position: 0 0, 36px 0; background-size: 72px 4px; background-repeat: repeat-x;
-  opacity: .72; animation: seasonal-lights 2.8s ease-in-out infinite alternate;
+  position: absolute; inset: 0 0 auto; height: 5px; content: ""; pointer-events: none;
+  background-image: radial-gradient(circle, var(--primary) 0 2.3px, transparent 3px), radial-gradient(circle, #d7b869 0 2.3px, transparent 3px);
+  background-position: 0 0, 36px 0; background-size: 72px 5px; background-repeat: repeat-x;
+  opacity: .78; filter: drop-shadow(0 2px 5px rgba(196,158,83,.28)); animation: seasonal-lights 2.4s ease-in-out infinite alternate;
 }
 .hero-visual { border-color: var(--surface); box-shadow: 0 26px 60px rgba(23,62,52,.14); }
 .hero-badge { box-shadow: 0 8px 24px rgba(23,62,52,.2); }
@@ -255,8 +255,8 @@ body::before {
   animation: seasonal-drift 28s linear infinite;
 }
 body[data-season="winter"]::before {
-  background-image: radial-gradient(circle, rgba(255,255,255,.96) 0 1.4px, transparent 2px), radial-gradient(circle, rgba(218,230,232,.9) 0 1.7px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.7px);
-  background-size: 58px 66px, 101px 116px, 157px 173px;
+  background-image: radial-gradient(circle, rgba(255,255,255,.98) 0 1.8px, transparent 2.5px), radial-gradient(circle, rgba(255,255,255,.9) 0 2.6px, transparent 3.4px), radial-gradient(circle, rgba(191,216,214,.85) 0 1.4px, transparent 2.1px);
+  background-size: 68px 78px, 142px 164px, 221px 247px; opacity: .4;
 }
 body[data-season="spring"]::before {
   background-image: radial-gradient(ellipse 2px 5px at 20px 25px, rgba(220,151,174,.8) 0 70%, transparent 75%), radial-gradient(ellipse 2px 4px at 42px 47px, rgba(239,205,153,.85) 0 70%, transparent 75%);
@@ -278,4 +278,30 @@ body[data-season="autumn"]::before {
 @keyframes seasonal-lights { from { opacity: .45; } to { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) {
   body::before, .site-header::before { animation: none !important; }
+}
+
+/* Stronger winter scenery for the December release. */
+body[data-season="winter"] {
+  background: radial-gradient(ellipse at 0 7%, rgba(209,229,224,.5), transparent 28rem),
+    radial-gradient(ellipse at 100% 62%, rgba(238,226,208,.5), transparent 31rem),
+    linear-gradient(180deg, #f5f9f7 0%, #fbf9f3 52%, #f6f1e8 100%);
+  background-attachment: fixed;
+}
+body[data-season="winter"] .hero {
+  background: radial-gradient(circle at 9% 12%, rgba(255,255,255,.9), transparent 22%),
+    radial-gradient(circle at 94% 6%, rgba(210,231,222,.96), transparent 28%),
+    radial-gradient(circle at 15% 95%, rgba(244,226,207,.82), transparent 26%),
+    linear-gradient(118deg, #fbfcf8 0%, #e9f2ed 100%);
+}
+body[data-season="winter"] .hero::after {
+  border-color: rgba(187,153,86,.32);
+  box-shadow: 0 0 0 12px rgba(255,255,255,.13);
+}
+body[data-season="winter"] .hero-visual {
+  border-color: #fffdf8;
+  box-shadow: 0 24px 64px rgba(28,76,62,.22), 0 0 0 1px rgba(192,163,99,.28);
+}
+body[data-season="winter"] .cta-box {
+  background: radial-gradient(circle at 88% 14%, rgba(222,187,116,.32), transparent 25%),
+    linear-gradient(120deg, #173f35, #2b6250);
 }
