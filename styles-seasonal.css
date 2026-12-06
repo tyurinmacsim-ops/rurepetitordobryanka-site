@@ -244,7 +244,13 @@ body[data-season="autumn"] {
   position: absolute; inset: 0 0 auto; height: 5px; content: ""; pointer-events: none;
   background-image: radial-gradient(circle, var(--primary) 0 2.3px, transparent 3px), radial-gradient(circle, #d7b869 0 2.3px, transparent 3px);
   background-position: 0 0, 36px 0; background-size: 72px 5px; background-repeat: repeat-x;
-  opacity: .78; filter: drop-shadow(0 2px 5px rgba(196,158,83,.28)); animation: seasonal-lights 2.4s ease-in-out infinite alternate;
+  opacity: .78; filter: drop-shadow(0 2px 5px rgba(196,158,83,.46)); animation: seasonal-lights 1.25s ease-in-out infinite alternate;
+}
+.site-header::after {
+  position: absolute; inset: 0 0 auto; height: 6px; content: ""; pointer-events: none;
+  background-image: radial-gradient(circle, #fff 0 1px, transparent 1.8px), radial-gradient(circle, #f0c96d 0 2.7px, transparent 3.5px), radial-gradient(circle, #cf7774 0 2.5px, transparent 3.3px);
+  background-position: 12px 1px, 30px 0, 54px 0; background-size: 24px 5px, 72px 5px, 72px 5px; background-repeat: repeat-x;
+  filter: drop-shadow(0 0 5px rgba(239,201,109,.8)); animation: seasonal-lights-second 1.7s ease-in-out -.55s infinite alternate;
 }
 .hero-visual { border-color: var(--surface); box-shadow: 0 26px 60px rgba(23,62,52,.14); }
 .hero-badge { box-shadow: 0 8px 24px rgba(23,62,52,.2); }
@@ -276,10 +282,15 @@ body[data-season="autumn"]::before {
   to { transform: translate3d(12px, 100vh, 0); }
 }
 @keyframes seasonal-lights { from { opacity: .45; } to { opacity: .95; } }
+@keyframes seasonal-lights-second {
+  from { opacity: .2; filter: brightness(.75) drop-shadow(0 0 2px rgba(239,201,109,.35)); }
+  to { opacity: 1; filter: brightness(1.45) drop-shadow(0 0 8px rgba(239,201,109,.95)); }
+}
 @media (prefers-reduced-motion: reduce) {
   /* Keep requested winter motion visible, but slow snow and lights for reduced-motion users. */
   body::before { animation-duration: 36s; }
-  .site-header::before { animation-duration: 4s; }
+  .site-header::before { animation-duration: 2.4s; }
+  .site-header::after { animation-duration: 3s; }
 }
 
 /* Stronger winter scenery for the December release. */
